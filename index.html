@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head> 
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="navbar d-flex justify-content-around px-3 py-4">
+                    <a href="#" class="navbar-brand d-flex align-items-center fw-bold text-white">
+                        <i class="bi bi-bug-fill me-2 icon"></i>
+                        <h2 class="mt-2">Issue Tracker</h2>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-12 mx-auto my-5 ">
+                <form action="" class="p-3 rounded-3 shadow-lg">
+                    <h3 class="text-center mb-3" >Add Issue</h3>
+                    
+                    <label for="issueTitle" class="form-label ms-1 fw-bold">Issue Title</label>
+                    <input type="text" id="issueTitle" class="form-control mb-3" placeholder="Enter a Issue Title" >
+
+                    <label for="priority" class="form-label ms-1 fw-bold my-3">priority</label>
+                    <div class="d-flex justify-content-around" id="priority">
+                        <div>
+                            <input id="high" name="priority" type="radio" class="form-check-input">
+                            <label for="high" class="form-label ms-1">High</label>
+                        </div>
+
+                        <div>
+                            <input id="medium" name="priority" type="radio" class="form-check-input">
+                            <label for="medium" class="form-label ms-1">Medium</label>
+                        </div>
+
+                        <div>
+                            <input id="low" name="priority" type="radio" class="form-check-input">
+                            <label for="low" class="form-label ms-1 ">Low</label>
+                        </div>
+                    </div>
+
+                    <label for="issueStatus" class="form-label ms-1 fw-bold my-3">Issue Status</label>
+                    <div class="d-flex justify-content-around" id="issueStatus">
+                        <div>
+                            <input id="open" name="status" type="radio" class="form-check-input">
+                            <label for="open" class="form-label ms-1">Open</label>
+                        </div>
+
+                        <div>
+                            <input id="close" name="status" type="radio" class="form-check-input">
+                            <label for="close" class="form-label ms-1">Close</label>
+                        </div>
+                    </div>
+
+                    <button type="button" id="submit" class="btn btn-two text-white w-100 rounded-pill mt-4">Add Issue</button>
+                </form>
+                <button onclick="sortData()" type="button" class="btn btn-two w-100 text-white rounded-pill mt-5">Sort By Priority</button>
+            </div>
+
+            <div class="allBtn d-flex justify-content-around">
+                <button onclick="showData()" type="button" class="btn btn-two text-white rounded-pill">All Status</button>
+                <button onclick="openStatus()" type="button" class="btn btn-two text-white rounded-pill">Open Status</button>
+                <button onclick="closeStatus()" type="button" class="btn btn-two text-white rounded-pill">Close Status</button>
+            </div>
+            <div class="col-md-10 mx-auto my-5">
+                <table class="w-100">
+                    <thead>
+                        <tr class="text-white">
+                            <th class="p-3">ID</th>
+                            <th class="p-3">ISSUE TITLE</th>
+                            <th class="p-3">PRIORITY</th>
+                            <th class="p-3">STATUS</th>
+                            <th class="p-3">DELETE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tbody">
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="./javascript.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
